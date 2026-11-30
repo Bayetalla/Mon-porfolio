@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root{--bg:#080B10;--bg2:#10151D;--card:#141B24;--tx:#F5F7FA;--tx2:#A0A9B7;--ac:#A3FF6F;--ac2:#66D9EF;--line:rgb(255 255 255/.09);--on:#08110A;--err:#FF8A8A;color-scheme:dark}
+:root.light{--bg:#F6F8FB;--bg2:#EAEFF5;--card:#FFFFFF;--tx:#0C1118;--tx2:#4A5565;--ac:#2F7D0F;--ac2:#0B6E85;--line:rgb(12 17 24/.12);--on:#FFFFFF;--err:#B42318;color-scheme:light}
+@custom-variant light (&:where(.light, .light *));
+@theme inline{
+  --color-bg:var(--bg);--color-bg2:var(--bg2);--color-card:var(--card);--color-tx:var(--tx);--color-tx2:var(--tx2);
+  --color-ac:var(--ac);--color-ac2:var(--ac2);--color-line:var(--line);--color-on:var(--on);--color-err:var(--err);
+  --font-display:"Space Grotesk",system-ui,sans-serif;--font-sans:"Inter",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --animate-float:float 14s ease-in-out infinite alternate;
+  @keyframes float{to{transform:translate3d(2rem,2.5rem,0)}}
+}
+@layer base{
+  html{scroll-padding-top:6rem}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{@apply bg-bg font-sans text-base leading-relaxed text-tx antialiased transition-colors duration-500}
+  h1,h2,h3{@apply font-display leading-[1.08] tracking-tight}
+  :focus-visible{@apply outline-2 outline-offset-4 outline-ac2 rounded-md}
+}
+@layer components{
+  .wrap{@apply mx-auto w-[min(72rem,100%-2.5rem)]}
+  .sec{@apply py-20 md:py-32}
+  .eyebrow{@apply mb-4 block font-mono text-xs font-medium uppercase tracking-[.14em] text-ac}
+  .h2{@apply mb-5 max-w-[20ch] text-[clamp(2rem,6vw,3.75rem)] font-bold}
+  .lead{@apply max-w-[62ch] text-tx2}
+  .card{@apply rounded-2xl border border-line bg-card transition duration-500 hover:-translate-y-1 hover:border-ac/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0}
+  .chip{@apply rounded-lg border border-line px-3 py-1 font-mono text-xs text-tx2}
+  .btn{@apply relative inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line px-6 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 hover:border-tx/30 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0}
+  .btn-p{@apply border-transparent bg-ac text-on shadow-lg shadow-ac/25 hover:border-transparent hover:shadow-xl hover:shadow-ac/35}
+  .ic{@apply size-[1.15em] shrink-0 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]}
+  .field{@apply min-h-12 w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-tx transition focus:border-ac focus:outline-none focus:ring-4 focus:ring-ac/20 aria-[invalid=true]:border-err}
+  .lbl{@apply mb-1.5 block font-mono text-sm text-tx2}
+  .err{@apply mt-1 min-h-5 text-sm text-err}
+  .menu-l{@apply border-b border-line py-2 font-display text-[clamp(1.75rem,8vw,2.5rem)] font-semibold}
+  .nav-l{@apply rounded-full px-3 py-2 text-sm text-tx2 transition hover:bg-tx/10 hover:text-tx aria-[current=true]:bg-tx/10 aria-[current=true]:text-tx}
+}
+.js .rv{opacity:0;transform:translateY(1.5rem);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--d,0)*90ms)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+@supports (animation-timeline: scroll()){
+  #prog{animation:progress linear both;animation-timeline:scroll(root)}
+  @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
